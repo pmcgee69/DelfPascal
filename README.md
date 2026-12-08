@@ -184,6 +184,12 @@ Three decks, as PDFs in [`docs/`](docs/):
 
 ## More
 
+- **[FEATURES.md](FEATURES.md)**: every feature in a few lines, 44 short programs, each built and
+  run, with what it prints, what delfc says, or the Delphi it writes: the three levels (Delphi,
+  Delf migrating, Delf), compile-time tables, the language, what delfc refuses, the output, the
+  performance features (a routine passed by name, Delf against plain Delphi in one file: 37
+  against 525 ms), and the editor's two layers of colour. The programs are in [features](features/).
+- **[TODO.md](TODO.md)**: what's started, open, and under consideration.
 - [EXPERIMENTS.md](EXPERIMENTS.md): the 49 experiments and what each settled.
 - [CORPUS.md](CORPUS.md): the code delfc is tested on, and how.
 - [PERFORMANCE.md](PERFORMANCE.md): delfc's output against hand-written Delphi and C++.
