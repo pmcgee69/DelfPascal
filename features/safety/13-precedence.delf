@@ -1,0 +1,9 @@
+{$APPTYPE CONSOLE}
+program Precedence;
+
+begin
+  var Ready := True;
+  var Done := True;
+  if Ready and Done = False then          // compiles, and means (Ready and Done) = False
+    Writeln('ready, not done');
+end.

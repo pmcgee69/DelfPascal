@@ -1,0 +1,10 @@
+{$APPTYPE CONSOLE}
+program Bindings;
+
+begin
+  Total ← 17;                             // const Total := 17, its type inferred
+  (Q, R) ← (Total div 5, Total mod 5);    // a tuple binds each name
+  const Name := 'delf';
+  Writeln(Name, ': ', Total, ' = 5 * ', Q, ' + ', R);
+  Readln;
+end.

@@ -1,0 +1,21 @@
+{$APPTYPE CONSOLE}
+program Tuples;
+
+function MinMax(const Xs: TArray<Integer>): (Integer, Integer);
+begin
+  var (Lo, Hi) := (Xs[0], Xs[0]);
+  for var X in Xs do
+  begin
+    if X < Lo then Lo := X;
+    if X > Hi then Hi := X;
+  end;
+  Exit( (Lo, Hi) );
+end;
+
+begin
+  const (Lo, Hi) := MinMax([4, 9, 1, 7]);
+  var (A, B) := (Lo, Hi);
+  (A, B) := (B, A);                       // a swap, no temporary
+  Writeln(Lo, ' ', Hi, ' / ', A, ' ', B);
+  Readln;
+end.

@@ -1,0 +1,18 @@
+{$APPTYPE CONSOLE}
+program ShortcutProperties;
+
+type
+  TPerson = class
+  public
+    property Name: string;                // gains its field FName, read and write
+    property Born: Integer;
+  end;
+
+begin
+  var P := TPerson.Create;
+  P.Name := 'Niklaus';
+  P.Born := 1934;
+  Writeln(P.Name, ', ', P.Born);
+  P.Free;
+  Readln;
+end.

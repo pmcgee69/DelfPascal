@@ -1,0 +1,16 @@
+{$APPTYPE CONSOLE}
+program Ranges;
+
+type
+  TLight = (Red, Amber, Green);
+
+begin
+  var Sum := 0;
+  for var I in [1..1000] do               // a range, not a set of 0..255
+    Inc(Sum, I);
+  Writeln(Sum);
+  for var L in [TLight] do                // every value of the type
+    Write(L.Name, ' ');
+  Writeln;
+  Readln;
+end.

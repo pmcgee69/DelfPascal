@@ -1,0 +1,18 @@
+{$APPTYPE CONSOLE}
+program DeadDefault;
+
+type
+  TDir = (North, East, South, West);
+
+function Name(const D: TDir): string;
+begin
+  Exit( match D of
+          | North, South : 'vertical'
+          | East, West   : 'horizontal'
+          | _            : '?'            // nothing is left for it
+        end );
+end;
+
+begin
+  Writeln(Name(North));
+end.

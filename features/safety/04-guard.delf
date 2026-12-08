@@ -1,0 +1,19 @@
+{$APPTYPE CONSOLE}
+program Guards;
+
+type
+  TPayment =
+    | Cash(Amount: Integer)
+    | Cheque(Amount: Integer);
+
+function Fee(const P: TPayment): Integer;
+begin
+  Exit( match P of
+          | Cash(_)                    : 0
+          | Cheque(A) when A > 100     : 2
+        end );                            // a guard can be false: a small cheque?
+end;
+
+begin
+  Writeln(Fee(Cash(5)));
+end.

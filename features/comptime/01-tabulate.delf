@@ -1,0 +1,19 @@
+{$APPTYPE CONSOLE}
+program Tabulate;
+
+type
+  TColour = (Red, Orange, Yellow, Green, Blue, Violet);
+
+// the steps round the colour wheel from A to the next B
+function Dist(A, B: TColour): Integer;
+begin
+  Result := (Ord(B) - Ord(A) + 5) mod 6 + 1;
+end;
+
+// run at build time: a .inc holding the 6 x 6 table, remade when Dist changes
+{$inc const StepsTo = DelfTabulate(Dist)}
+
+begin
+  Writeln(StepsTo[Red][Blue], ' ', StepsTo[Violet][Red], ' ', StepsTo[Green][Green]);
+  Readln;
+end.

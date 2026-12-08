@@ -1,0 +1,15 @@
+{$APPTYPE CONSOLE}
+program Timed;
+
+function SumTo(const N: Integer): Int64;
+begin
+  Result := 0;
+  for var I := 1 to N do
+    Inc(Result, I);
+end;
+
+begin
+  const (Total, Ms) := Timed(λ -> SumTo(1000000));   // the result, and how long it took
+  Writeln(Total, ' in under a second: ', Ms < 1000);
+  Readln;
+end.

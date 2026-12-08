@@ -1,0 +1,18 @@
+{$APPTYPE CONSOLE}
+program EveryValue;
+
+type
+  TDir = (North, East, South, West);
+
+function Turn(const D: TDir): TDir;
+begin
+  Exit( match D of
+          | North : East
+          | East  : South
+          | South : West
+        end );                            // West has no answer
+end;
+
+begin
+  Writeln(Ord(Turn(North)));
+end.

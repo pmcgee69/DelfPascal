@@ -1,0 +1,11 @@
+{$APPTYPE CONSOLE}
+program Newcomer;
+
+function Twice(X: Integer) -> Integer;    // a heading in another language's style
+begin
+  Exit( 2 * X );
+end;
+
+begin
+  Writeln(Twice(4));
+end.

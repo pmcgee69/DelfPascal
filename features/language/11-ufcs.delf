@@ -1,0 +1,22 @@
+{$APPTYPE CONSOLE}
+program Ufcs;
+
+type
+  TLight = (Red, Amber, Green);
+
+function Twice(const X: Integer): Integer;
+begin
+  Exit( 2 * X );
+end;
+
+function After(L: TLight): TLight;
+begin
+  Exit( TLight((Ord(L) + 1) mod 3) );     // range-checked: 3 would raise
+end;
+
+begin
+  var N := 5;
+  Writeln(N.Twice.Twice);                 // Twice(Twice(N)): any free routine, as a method
+  Writeln(Red.After.After.Name);
+  Readln;
+end.

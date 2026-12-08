@@ -1,0 +1,14 @@
+{$APPTYPE CONSOLE}
+program OpenType;
+
+function Say(const N: Integer): string;
+begin
+  Exit( match N of
+          | 0 : 'none'
+          | 1 : 'one'
+        end );                            // Integer has more values than anyone lists
+end;
+
+begin
+  Writeln(Say(1));
+end.

@@ -1,0 +1,8 @@
+{$APPTYPE CONSOLE}
+program Spans;
+
+begin
+  const Xs: TArray<Integer> = [5, 1, 4, 2, 3];
+  const Front := Xs.Take(3);              // a view of the first three: nothing copied
+  Writeln(Front.Sum, ' of ', Front.Count);
+end.

@@ -1,0 +1,19 @@
+{$APPTYPE CONSOLE}
+program PlainDelphi;
+
+uses
+  System.SysUtils, System.Classes;
+
+// plain Delphi is Delf: it passes through as written
+procedure Fill(const L: TStrings);
+var
+  I: Integer;
+begin
+  for I := 1 to 3 do
+    L.Add(IntToStr(I));
+end;
+
+begin
+  Parts ← 'a,b,c'.Split([',']);           // the RTL read: Parts is a TArray<string>
+  Writeln(Length(Parts), ' ', Parts[2]);
+end.

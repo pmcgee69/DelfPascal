@@ -1,0 +1,6 @@
+{$APPTYPE CONSOLE}
+program Endless;
+
+begin
+  Writeln(From(1).Filter(_ > 10).Sum);    // every number from 1 on: nothing stops it
+end.

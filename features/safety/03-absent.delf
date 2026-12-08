@@ -1,0 +1,14 @@
+{$APPTYPE CONSOLE}
+program AbsentToo;
+
+function Describe(const N: Optional<Integer>): string;
+begin
+  Exit( match N of
+          | Present(0) : 'zero'
+          | Present(_) : 'a number'
+        end );                            // and when there's no number?
+end;
+
+begin
+  Writeln(Describe(Present(3)));
+end.

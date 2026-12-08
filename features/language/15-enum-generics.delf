@@ -1,0 +1,29 @@
+{$APPTYPE CONSOLE}
+program EnumGenerics;
+
+uses
+  System.SysUtils;
+
+type
+  TLight = (Red, Amber, Green);
+
+// any enumeration: a copy per enum used, no RTTI
+procedure ShowAll<T: enum>;
+begin
+  for var V := Low(T) to High(T) do
+    Write(V.Name, ' ');
+  Writeln;
+end;
+
+begin
+  ShowAll<TLight>;
+  ShowAll<Boolean>;
+  var N := 7;
+  try
+    Writeln(TLight(N).Name);              // a number made an enum is range-checked
+  except
+    on E: ERangeError do
+      Writeln(E.Message);
+  end;
+  Readln;
+end.

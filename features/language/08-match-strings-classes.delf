@@ -1,0 +1,32 @@
+{$APPTYPE CONSOLE}
+program MatchStringsClasses;
+
+uses
+  System.Classes;
+
+function IsKeyword(const S: string): Boolean;
+begin
+  Exit( match S of
+          | 'begin', 'end', 'if', 'then' : True
+          | _                            : False
+        end );
+end;
+
+// a class: the narrowed object bound to a name, no cast
+function Describe(const O: TObject): string;
+begin
+  Exit( match O is
+          | TStrings(L) when L.Count = 0 : 'no lines'
+          | TStrings(L)                  : 'lines from ' + L[0]
+          | _                            : 'not text'
+        end );
+end;
+
+begin
+  Writeln(IsKeyword('then'), ' ', IsKeyword('delf'));
+  var L := TStringList.Create;
+  L.Add('alpha');
+  Writeln(Describe(L), ' / ', Describe(TObject.Create));
+  L.Free;
+  Readln;
+end.

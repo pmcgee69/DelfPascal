@@ -1,0 +1,7 @@
+{$APPTYPE CONSOLE}
+program Sequences;
+
+begin
+  // ten million values pushed through, one at a time: no array between the steps
+  Writeln(Range(1, 10000000).Filter(λx -> x mod 3 = 0).Count);
+end.

@@ -1,0 +1,15 @@
+{$APPTYPE CONSOLE}
+program ConstMeansConst;
+
+procedure Bump(var X: Integer);
+begin
+  Inc(X);
+end;
+
+begin
+  Limit ← 10;
+  Limit := 11;                            // a constant assigned
+  const Ns: TArray<Integer> = [1, 2, 3];
+  Ns[0] := 5;                             // an element of a constant array written
+  Bump(Limit);                            // a constant passed to var
+end.

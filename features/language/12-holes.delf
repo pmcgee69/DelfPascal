@@ -1,0 +1,19 @@
+{$APPTYPE CONSOLE}
+program Holes;
+
+uses
+  System.SysUtils;
+
+function Add(const X, Y: Integer): Integer;
+begin
+  Exit( X + Y );
+end;
+
+begin
+  const Ns: TArray<Integer> = [1, -4, 8, 7, 0];
+  const AddFive := Add(5, _);             // partial application
+  Writeln(AddFive(3));
+  Writeln(Ns.Filter(_ > 0).Map(2 * _).Sum);           // sections
+  Writeln(Ns.Pairwise(_ - _).Map(.ToString).Join(' '));  // .ToString: each value's own
+  Readln;
+end.

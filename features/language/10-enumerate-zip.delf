@@ -1,0 +1,12 @@
+{$APPTYPE CONSOLE}
+program EnumerateZip;
+
+begin
+  const Names: TArray<string> = ['ann', 'bob'];
+  const Ages: TArray<Integer> = [31, 27];
+  for const (I, N) in Names.Enumerate do
+    Writeln(I, ': ', N);
+  for const (N, A) in Zip(Names, Ages) do
+    Writeln(N, ' is ', A);
+  Readln;
+end.

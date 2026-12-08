@@ -1,0 +1,25 @@
+{$APPTYPE CONSOLE}
+program LazySequences;
+
+uses
+  System.SysUtils;
+
+function IsPrime(const N: Integer): Boolean;
+begin
+  if N < 2 then Exit( False );
+  var D := 2;
+  while D * D <= N do
+  begin
+    if N mod D = 0 then Exit( False );
+    Inc(D);
+  end;
+  Exit( True );
+end;
+
+begin
+  // From(2) is endless: nothing runs until the end asks, and Take(10) stops it
+  Writeln(From(2).Filter(IsPrime).Take(10).Map(.ToString).Join(' '));
+  Writeln(Iterate(1, λx -> x * 2).TakeWhile(λx -> x < 100).Map(.ToString).Join(','));
+  Writeln(Range(1, 100).Sum);
+  Readln;
+end.

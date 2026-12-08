@@ -1,0 +1,17 @@
+{$APPTYPE CONSOLE}
+program LibraryTour;
+
+uses
+  System.SysUtils;
+
+begin
+  const Temps: TArray<Integer> = [12, 15, 14, 19];
+  Writeln(Temps.Pairwise(λ(a, b) -> b - a).Map(.ToString).Join(' '));  // neighbours
+  for const C in 'delphi'.ToCharArray.Rotate(3) do      // a view from 3 on, no copy
+    Write(C);
+  Writeln;
+  Writeln(Iota(5).Map(.ToString).Join(' '));
+  Writeln(Temps.Sort.Map(.ToString).Join(' '), ' / ', Temps.RevSort.Map(.ToString).Join(' '));
+  Writeln(Temps.Take(2).Sum);                           // a span: part of the array, not a copy
+  Readln;
+end.

@@ -1,0 +1,35 @@
+{$APPTYPE CONSOLE}
+program Patterns;
+
+type
+  TToken =
+    | Num(Value: Integer)
+    | Name(Text: string);
+
+function Size(const T: TToken): string;
+begin
+  Exit( match T of
+          | Num(V) when V < 0          : 'negative'     // a guard
+          | Num(V) when V < 10         : 'digit'
+          | Num(_)                     : 'number'
+          | Name(S) when Length(S) > 4 : 'long name'
+          | Name(_)                    : 'name'
+        end );
+end;
+
+// a match on a pair: one arm per combination
+function Order(const A, B: TToken): Integer;
+begin
+  Exit( match (A, B) of
+          | (Num(X),  Num(Y))  : X - Y
+          | (Num(_),  Name(_)) : -1
+          | (Name(_), Num(_))  : 1
+          | (Name(S), Name(T)) : Ord(S > T) - Ord(S < T)
+        end );
+end;
+
+begin
+  Writeln(Size(Num(-3)), ', ', Size(Num(7)), ', ', Size(Name('delphi')));
+  Writeln(Order(Num(2), Name('a')), ' ', Order(Name('b'), Name('a')));
+  Readln;
+end.

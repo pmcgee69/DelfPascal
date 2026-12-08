@@ -1,0 +1,12 @@
+{$APPTYPE CONSOLE}
+program Payload;
+
+type
+  TPayment =
+    | Cash(Notes: Integer)
+    | Cheque(Value: Integer; Number: string);
+
+begin
+  var P: TPayment := Cash(5);
+  Writeln(P.Number);                      // a Cash has no cheque number
+end.

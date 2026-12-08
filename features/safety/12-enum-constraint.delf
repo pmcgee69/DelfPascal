@@ -1,0 +1,16 @@
+{$APPTYPE CONSOLE}
+program EnumConstraint;
+
+type
+  TFromOne = (A = 1, B, C);               // values from 1
+
+procedure ShowAll<T: enum>;
+begin
+  for var V := Low(T) to High(T) do
+    Write(V.Name, ' ');
+end;
+
+begin
+  ShowAll<Integer>;
+  ShowAll<TFromOne>;
+end.

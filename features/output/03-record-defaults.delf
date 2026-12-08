@@ -1,0 +1,21 @@
+{$APPTYPE CONSOLE}
+program RecordDefaults;
+
+type
+  TStats = record
+    Count, Total: Integer;
+  end;
+
+// a record result starts from nothing, not from whatever was in memory
+function Tally(const Xs: TArray<Integer>): TStats;
+begin
+  for var X in Xs do
+  begin
+    Inc(Result.Count);
+    Inc(Result.Total, X);
+  end;
+end;
+
+begin
+  Writeln(Tally([4, 5]).Total);
+end.

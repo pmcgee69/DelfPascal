@@ -1,0 +1,7 @@
+{$APPTYPE CONSOLE}
+program DeclaredNowhere;
+
+begin
+  Scores := [3, 5, 8];                    // said here, where it's given, not only later
+  Writeln(Length(Scores));
+end.

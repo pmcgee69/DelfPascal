@@ -1,0 +1,15 @@
+{$APPTYPE CONSOLE}
+program GenericInference;
+
+// a free generic routine: no class to hold it
+function Last<T>(const Xs: TArray<T>): T;
+begin
+  Exit( Xs[High(Xs)] );
+end;
+
+begin
+  const Ns: TArray<Integer> = [3, 4, 5];
+  const Ss: TArray<string> = ['a', 'b'];
+  Writeln(Last(Ns), ' ', Last(Ss));       // T = Integer, then string: from the arguments
+  Readln;
+end.

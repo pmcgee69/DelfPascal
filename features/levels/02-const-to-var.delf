@@ -1,0 +1,13 @@
+{$APPTYPE CONSOLE}
+program ConstToVar;
+
+procedure Bump(var X: Integer);
+begin
+  Inc(X);
+end;
+
+begin
+  const Limit: Integer = 10;
+  Bump(Limit);                            // a constant, changed
+  Writeln(Limit);
+end.

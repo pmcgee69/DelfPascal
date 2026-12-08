@@ -1,0 +1,12 @@
+{ delf: debuglines }
+{$APPTYPE CONSOLE}
+program DebugLines;
+
+uses
+  System.SysUtils;
+
+begin
+  Total ← 17;
+  Assert(Total = 18, 'the total');        // the message names this file and line
+  Writeln(Total);
+end.

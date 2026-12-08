@@ -1,0 +1,21 @@
+{$APPTYPE CONSOLE}
+program Optionals;
+
+// no -1 for "not found": the absence is in the type
+function Find(const Xs: TArray<Integer>; X: Integer): Optional<Integer>;
+begin
+  for const (I, Y) in Xs.Enumerate do
+    if Y = X then
+      Exit( Present(I) );
+  Exit( Absent );
+end;
+
+begin
+  const Xs: TArray<Integer> = [5, 8, 13];
+  if Find(Xs, 8) is Present(I) then       // narrowing: I is the index, here only
+    Writeln('8 at ', I);
+  Writeln(Find(Xs, 9).OrDefault(-1));
+  const Tens := if Find(Xs, 13) is Present(I) then I * 10 else 0;
+  Writeln(Tens);
+  Readln;
+end.

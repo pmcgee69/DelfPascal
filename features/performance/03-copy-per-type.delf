@@ -1,0 +1,17 @@
+{$APPTYPE CONSOLE}
+program CopyPerType;
+
+type
+  TLight = (Red, Amber, Green);
+
+// written once; delfc writes a plain copy for each enum it's used with
+function Count<T: enum>: Integer;
+begin
+  Result := 0;
+  for var V := Low(T) to High(T) do
+    Inc(Result);
+end;
+
+begin
+  Writeln(Count<TLight>, ' ', Count<Boolean>);
+end.

@@ -1,0 +1,20 @@
+{$APPTYPE CONSOLE}
+program EveryCase;
+
+type
+  TPayment =
+    | Cash(Amount: Integer)
+    | Card(Number: string; Amount: Integer)
+    | Cheque(Amount: Integer);
+
+function Total(const P: TPayment): Integer;
+begin
+  Exit( match P of
+          | Card(_, A) : A
+          | Cash(A)    : A
+        end );                            // Cheque forgotten
+end;
+
+begin
+  Writeln(Total(Cash(5)));
+end.

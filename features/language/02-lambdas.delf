@@ -1,0 +1,14 @@
+{$APPTYPE CONSOLE}
+program Lambdas;
+
+// (Integer -> Integer): a function type, written as it reads
+function Twice(const F: (Integer -> Integer); X: Integer): Integer;
+begin
+  Exit( F(F(X)) );
+end;
+
+begin
+  Writeln(Twice(λX -> X + 3, 10));
+  Writeln(Twice(λX -> X * X, 3));
+  Readln;
+end.

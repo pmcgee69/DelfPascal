@@ -1,0 +1,18 @@
+{$APPTYPE CONSOLE}
+program Unreachable;
+
+uses
+  System.Classes;
+
+function Kind(const O: TObject): string;
+begin
+  Exit( match O is
+          | TStrings(_)    : 'strings'
+          | TStringList(_) : 'a list'     // every TStringList is a TStrings
+          | _              : 'other'
+        end );
+end;
+
+begin
+  Writeln(Kind(TObject.Create));
+end.

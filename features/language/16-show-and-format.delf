@@ -1,0 +1,13 @@
+{$APPTYPE CONSOLE}
+program ShowAndFormat;
+
+type
+  TLight = (Red, Amber, Green);
+
+begin
+  // each {} the next value, shown by its type: an enum by name, a tuple by its parts
+  Writeln( ('{} is {}. {} or not {}', Amber, True, (2, 'b'), 3.5) );
+  Writelns(2);                            // two line ends
+  Writeln('done');
+  Readln;
+end.

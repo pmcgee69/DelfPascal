@@ -1,0 +1,12 @@
+{$APPTYPE CONSOLE}
+program TableLength;
+
+type
+  TDir = (North, East, South, West);
+
+const
+  DirName: array[TDir] of string = ('N', 'E', 'S', 'W', 'X');   // one too many
+
+begin
+  Writeln(DirName[North]);
+end.

@@ -1,0 +1,10 @@
+{$APPTYPE CONSOLE}
+program EnumNames;
+
+type
+  TLight = (Red, Amber, Green);
+
+begin
+  var L := Amber;
+  Writeln(L.Name);                        // an array read, inline: no RTTI
+end.

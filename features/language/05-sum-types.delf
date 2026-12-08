@@ -1,0 +1,21 @@
+{$APPTYPE CONSOLE}
+program SumTypes;
+
+type
+  TShape =
+    | Circle(R: Double)
+    | Rect(W: Double; H: Double);
+
+// every case covered, or delfc names the one missing
+function Area(const S: TShape): Double;
+begin
+  Exit( match S of
+          | Circle(R)  : Pi * R * R
+          | Rect(W, H) : W * H
+        end );
+end;
+
+begin
+  Writeln(Area(Rect(2, 3)):0:1, ' ', Area(Circle(1)):0:2);
+  Readln;
+end.

@@ -1,0 +1,41 @@
+{$APPTYPE CONSOLE}
+program MadeOnce;
+
+function Twice(const X: Integer): Integer;
+begin
+  Exit( X * 2 );
+end;
+
+function Apply(const F: (Integer -> Integer); const X: Integer): Integer;
+begin
+  Exit( F(X) );
+end;
+
+// Delf: Twice made a reference once, when the program starts
+function StepDelf(const I: Integer): Integer;
+begin
+  Exit( Apply(Twice, I) );
+end;
+
+// the same line as plain Delphi: Twice wrapped in a new reference each time this runs
+function StepDelphi(const I: Integer): Integer;
+begin
+  {$mode delphi on}
+  Exit( Apply(Twice, I) );
+  {$mode delphi off}
+end;
+
+function Run(const Step: (Integer -> Integer); const N: Integer): Int64;
+begin
+  Result := 0;
+  for var I := 1 to N do
+    Inc(Result, Step(I));
+end;
+
+begin
+  const N = 10000000;
+  const (A, MsDelf) := Timed(λ -> Run(StepDelf, N));
+  const (B, MsDelphi) := Timed(λ -> Run(StepDelphi, N));
+  Writeln('same answer: ', A = B);
+  Writeln('Delf ', MsDelf, ' ms, plain Delphi ', MsDelphi, ' ms');
+end.
